@@ -25,6 +25,7 @@ export default [
       'ocavue/prefer-noop': 'error',
       'ocavue/prefer-sleep': 'error',
       'ocavue/prefer-while-true': 'error',
+      'ocavue/react-one-hook-per-statement': 'error',
     },
   },
 ]
@@ -142,6 +143,54 @@ while (true) {
 ```
 
 When a comment sits inside the loop head, the rule reports without autofixing so the fix never drops a comment.
+
+### `react-one-hook-per-statement`
+
+Enforce at most one [React Hook](https://react.dev/reference/rules/rules-of-hooks) call in each statement. In `useA(useB())`, `useB` runs first but reads second. With one Hook call per statement, the Hooks run in the order they are written, from top to bottom.
+
+```js
+// Incorrect
+const value = useSelector(useStore(), selector)
+
+// Correct
+const store = useStore()
+const value = useSelector(store, selector)
+```
+
+```js
+// Incorrect
+const result = useQuery({ id: useId(), enabled: useEnabled() })
+
+// Correct
+const id = useId()
+const enabled = useEnabled()
+const result = useQuery({ id, enabled })
+```
+
+```js
+// Incorrect
+const [a, b] = [useA(), useB()]
+
+// Correct
+const a = useA()
+const b = useB()
+```
+
+A Hook call is a call to `use`, to a name that starts with `use` and an uppercase letter or a digit, or to a property with such a name (`React.useMemo()`, `api.useQuery()`). The rule counts the Hook calls in each statement. A nested function starts its own count, so `useMemo(() => useA(), [])` is one Hook call for this rule.
+
+Set `allow` to skip some Hooks:
+
+```js
+export default [
+  {
+    rules: {
+      'ocavue/react-one-hook-per-statement': ['error', { allow: ['useShallow'] }],
+    },
+  },
+]
+```
+
+The rule has no autofix: a new variable needs a name.
 
 ## Sponsors
 
