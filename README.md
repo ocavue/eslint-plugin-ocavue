@@ -151,12 +151,29 @@ Enforce at most one [React Hook](https://react.dev/reference/rules/rules-of-hook
 ```js
 // Incorrect
 const value = useSelector(useStore(), selector)
-const result = useQuery({ id: useId(), enabled: useEnabled() })
-const [a, b] = [useA(), useB()]
 
 // Correct
 const store = useStore()
 const value = useSelector(store, selector)
+```
+
+```js
+// Incorrect
+const result = useQuery({ id: useId(), enabled: useEnabled() })
+
+// Correct
+const id = useId()
+const enabled = useEnabled()
+const result = useQuery({ id, enabled })
+```
+
+```js
+// Incorrect
+const [a, b] = [useA(), useB()]
+
+// Correct
+const a = useA()
+const b = useB()
 ```
 
 A Hook call is a call to `use`, to a name that starts with `use` and an uppercase letter or a digit, or to a property with such a name (`React.useMemo()`, `api.useQuery()`). The rule counts the Hook calls in each statement. A nested function starts its own count, so `useMemo(() => useA(), [])` is one Hook call for this rule.
