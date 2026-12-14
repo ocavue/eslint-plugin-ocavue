@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/ocavue/eslint-plugin-ocavue/compare/eslint-plugin-ocavue-v0.3.0...eslint-plugin-ocavue-v0.4.0) (2026-12-14)
+
+
+### Features
+
+* add `react-one-hook-per-statement` rule ([#20](https://github.com/ocavue/eslint-plugin-ocavue/issues/20)) ([130b4bd](https://github.com/ocavue/eslint-plugin-ocavue/commit/130b4bd040cfc4392945af8d941b8edae36aff1f))
+
 ## [0.3.0](https://github.com/ocavue/eslint-plugin-ocavue/compare/eslint-plugin-ocavue-v0.2.0...eslint-plugin-ocavue-v0.3.0) (2026-11-09)
 
 
