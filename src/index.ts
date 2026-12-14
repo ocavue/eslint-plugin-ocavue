@@ -7,6 +7,7 @@ import preferConstantFunction from './rules/prefer-constant-function'
 import preferNoop from './rules/prefer-noop'
 import preferSleep from './rules/prefer-sleep'
 import preferWhileTrue from './rules/prefer-while-true'
+import reactOneHookPerStatement from './rules/react-one-hook-per-statement'
 
 const plugin = {
   meta: {
@@ -19,6 +20,7 @@ const plugin = {
     'prefer-noop': preferNoop,
     'prefer-sleep': preferSleep,
     'prefer-while-true': preferWhileTrue,
+    'react-one-hook-per-statement': reactOneHookPerStatement,
   },
 } satisfies ESLint.Plugin
 
