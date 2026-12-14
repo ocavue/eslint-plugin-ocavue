@@ -1,7 +1,7 @@
 {
   "name": "eslint-plugin-ocavue",
   "type": "module",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "packageManager": "pnpm@12.29.0",
   "description": "Custom ESLint rules from ocavue",
   "author": "ocavue <ocavue@gmail.com>",
